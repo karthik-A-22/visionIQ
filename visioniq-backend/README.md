@@ -38,6 +38,7 @@ All routes are under `/api/v1`.
 | GET | `/videos/{id}/analysis` | Read the saved analysis |
 | POST | `/videos/{id}/detect-objects?sample_fps=&min_confidence=` | YOLO detection, merged into events |
 | GET | `/videos/{id}/objects` | Read the saved detection result |
+| GET | `/videos/{id}/search?q=&limit=` | Search detected objects with a plain-English question |
 
 Typical flow: upload, then analyze, then detect-objects.
 
