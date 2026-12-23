@@ -12,6 +12,13 @@ from app.services.video_metadata import extract_metadata
 from app.services.video_storage import find_video_path, save_upload
 from app.schemas.analysis import VideoAnalysis
 from app.services.analysis import analyze_video, load_analysis
+from app.schemas.scenes import SceneDetectionResponse
+from app.services.scene_detection import (
+    DEFAULT_MIN_SCENE_SECONDS,
+    DEFAULT_SAMPLE_FPS,
+    DEFAULT_THRESHOLD,
+    detect_scenes,
+)
 
 router = APIRouter(prefix="/videos", tags=["Videos"])
 
@@ -89,3 +96,14 @@ def get_analysis(
 ) -> VideoAnalysis:
     find_video_path(video_id, settings)
     return load_analysis(video_id, settings)
+
+@router.get("/{video_id}/scenes", response_model=SceneDetectionResponse)
+def get_scenes(
+    video_id: str,
+    threshold: float = Query(DEFAULT_THRESHOLD, gt=0, le=1, description="Higher = fewer scenes"),
+    min_scene_seconds: float = Query(DEFAULT_MIN_SCENE_SECONDS, ge=0),
+    sample_fps: float = Query(DEFAULT_SAMPLE_FPS, gt=0, le=10, description="Frames checked per second"),
+    settings: Settings = Depends(get_settings),
+) -> SceneDetectionResponse:
+    path = find_video_path(video_id, settings)
+    return detect_scenes(video_id, path, threshold, min_scene_seconds, sample_fps)

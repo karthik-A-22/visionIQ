@@ -7,6 +7,7 @@ from app.schemas.analysis import VideoAnalysis
 from app.services.frame_extractor import extract_frames
 from app.services.thumbnail import generate_thumbnail
 from app.services.video_metadata import extract_metadata
+from app.services.scene_detection import detect_scenes
 
 
 def _analysis_path(video_id: str, settings: Settings) -> Path:
@@ -25,12 +26,14 @@ def analyze_video(
     metadata = extract_metadata(video_id, video_path)
     thumbnail = generate_thumbnail(video_id, video_path, settings)
     frames = extract_frames(video_id, video_path, settings, count=frame_count)
+    scenes = detect_scenes(video_id, video_path)
 
     analysis = VideoAnalysis(
         video_id=video_id,
         metadata=metadata,
         thumbnail=thumbnail,
         frames=frames,
+        scenes=scenes,
         analysis_seconds=round(time.perf_counter() - started, 3),
     )
 

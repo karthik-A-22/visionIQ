@@ -35,6 +35,7 @@ def test_analyze_returns_everything(client):
     assert body["thumbnail"]["width"] == 320
     assert body["frames"]["count"] == 5
     assert body["analysis_seconds"] >= 0
+    assert body["scenes"]["scene_count"] >= 1
 
 
 def test_frame_count_parameter(client):
