@@ -31,5 +31,5 @@ def build_scenes(cuts: list[float], duration: float) -> list[Scene]:
             end_seconds=round(end, 2),
             duration_seconds=round(end - start, 2),
         )
-        for i, (start, end) in enumerate(zip(boundaries, boundaries[1:]))
+        for i, (start, end) in enumerate(zip(boundaries, boundaries[1:], strict=False))
     ]

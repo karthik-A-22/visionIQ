@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     # Analysis results
     analysis_dir: Path = Path("storage/analysis")
 
+    # Object detection
+    yolo_model: str = "yolo11n.pt"  # "n" = nano: smallest and fastest
+    detections_dir: Path = Path("storage/detections")
+
     @property
     def max_upload_bytes(self) -> int:
         return self.max_upload_mb * 1024 * 1024

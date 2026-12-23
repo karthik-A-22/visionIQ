@@ -5,9 +5,9 @@ from app.core.config import Settings
 from app.core.exceptions import VideoNotFound
 from app.schemas.analysis import VideoAnalysis
 from app.services.frame_extractor import extract_frames
+from app.services.scene_detection import detect_scenes
 from app.services.thumbnail import generate_thumbnail
 from app.services.video_metadata import extract_metadata
-from app.services.scene_detection import detect_scenes
 
 
 def _analysis_path(video_id: str, settings: Settings) -> Path:
